@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un spot{% endblock %}
+
+{% block main %}
+    <h1>Ajouter un spot</h1>
+
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+        {{ form_errors(form) }}
+
+        {{ form_row(form.nom) }}
+        {{ form_row(form.typeEau) }}
+        {{ form_row(form.description) }}
+
+        <button type="submit" class="btn btn-primary">Enregistrer le spot</button>
+        <a href="{{ path('app_spots') }}" class="btn btn-secondary">Annuler</a>
+
+    {{ form_end(form) }}
+{% endblock %}

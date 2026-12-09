@@ -1,0 +1,57 @@
+<?php
+
+namespace App\DataFixtures;
+
+use App\Entity\Prise;
+use App\Entity\Spot;
+use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Persistence\ObjectManager;
+
+class SpotFixtures extends Fixture
+{
+    public function load(ObjectManager $manager): void
+    {
+        $listeSpots = [
+            ['nom' => 'Lac du Der', 'typeEau' => 'Lac', 'description' => "Le plus grand lac artificiel de France. Beaucoup de brochets et de sandres, attention au vent."],
+            ['nom' => 'Étang de la Forge', 'typeEau' => 'Étang', 'description' => "Petit étang calme, idéal pour la carpe et le gardon."],
+            ['nom' => 'La Moselle à Pont-à-Mousson', 'typeEau' => 'Rivière', 'description' => "Courant assez fort, bons postes près des piles du pont."],
+            ['nom' => 'Canal de la Marne au Rhin', 'typeEau' => 'Canal', 'description' => null],
+        ];
+
+        // On garde les spots créés dans un tableau pour pouvoir y rattacher des prises ensuite
+        $spots = [];
+
+        foreach ($listeSpots as $infos) {
+            $spot = new Spot();
+            $spot->setNom($infos['nom']);
+            $spot->setTypeEau($infos['typeEau']);
+            $spot->setDescription($infos['description']);
+
+            $manager->persist($spot);
+            $spots[] = $spot;
+        }
+
+        // Quelques prises de démo, l'index correspond à la position du spot dans $spots
+        $listePrises = [
+            ['espece' => 'Brochet', 'poids' => 6.8, 'spot' => 0, 'date' => '2026-10-12', 'record' => true, 'commentaire' => 'Pris au leurre souple en bordure de roseaux.'],
+            ['espece' => 'Sandre', 'poids' => 2.4, 'spot' => 0, 'date' => '2026-10-19', 'record' => false, 'commentaire' => null],
+            ['espece' => 'Carpe commune', 'poids' => 12.3, 'spot' => 1, 'date' => '2026-09-28', 'record' => true, 'commentaire' => 'Combat de 20 minutes, remise à l\'eau.'],
+            ['espece' => 'Gardon', 'poids' => 0.35, 'spot' => 1, 'date' => '2026-11-02', 'record' => false, 'commentaire' => null],
+            ['espece' => 'Perche', 'poids' => 0.6, 'spot' => 2, 'date' => '2026-11-08', 'record' => false, 'commentaire' => 'Au pied du pont, petite cuillère.'],
+        ];
+
+        foreach ($listePrises as $infos) {
+            $prise = new Prise();
+            $prise->setEspece($infos['espece']);
+            $prise->setPoids($infos['poids']);
+            $prise->setSpot($spots[$infos['spot']]);
+            $prise->setDate(new \DateTime($infos['date']));
+            $prise->setRecord($infos['record']);
+            $prise->setCommentaire($infos['commentaire']);
+
+            $manager->persist($prise);
+        }
+
+        $manager->flush();
+    }
+}
