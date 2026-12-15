@@ -1,19 +1,33 @@
-<nav class="container py-3">
-    <a href="{{ path('app_home') }}">Accueil</a>
-    <a href="{{ path('app_about') }}">À propos</a>
-    <a href="{{ path('app_random') }}">Citation du jour</a>
-    <a href="{{ path('app_prises') }}">Prises</a>
-    <a href="{{ path('app_spots') }}">Spots</a>
-    {% if app.user %}
-        <a href="{{ path('app_prise_nouvelle') }}">Ajouter une prise</a>
-        <a href="{{ path('app_spot_nouveau') }}">Ajouter un spot</a>
-    {% endif %}
-    <a href="{{ path('app_hello', {'name': 'pecheur'}) }}">Bonjour</a>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="{{ path('app_home') }}">🎣 Au Fil de l'Eau</a>
 
-    {% if app.user %}
-        <span>Connecté : {{ app.user.pseudo }}</span>
-        <a href="{{ path('app_logout') }}">Se déconnecter</a>
-    {% else %}
-        <a href="{{ path('app_login') }}">Connexion</a>
-    {% endif %}
+        {# Bouton "burger" qui apparait sur petit écran #}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+                aria-controls="menuPrincipal" aria-expanded="false" aria-label="Ouvrir le menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_prises') }}">Prises</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_spots') }}">Spots</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_random') }}">Citation du jour</a></li>
+                <li class="nav-item"><a class="nav-link" href="{{ path('app_about') }}">À propos</a></li>
+                {% if app.user %}
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_prise_nouvelle') }}">Ajouter une prise</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_spot_nouveau') }}">Ajouter un spot</a></li>
+                {% endif %}
+            </ul>
+
+            <ul class="navbar-nav">
+                {% if app.user %}
+                    <li class="nav-item"><span class="navbar-text me-2">Connecté : {{ app.user.pseudo }}</span></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_logout') }}">Se déconnecter</a></li>
+                {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{{ path('app_login') }}">Connexion</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
 </nav>

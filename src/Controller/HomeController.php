@@ -21,6 +21,12 @@ final class HomeController extends AbstractController
         return $this->render('home/about.html.twig');
     }
 
+    #[Route('/confidentialite', name: 'app_confidentialite')]
+    public function confidentialite(): Response
+    {
+        return $this->render('home/confidentialite.html.twig');
+    }
+
     #[Route('/hello/{name}', name: 'app_hello')]
     public function hello(string $name): Response
     {

@@ -27,7 +27,7 @@
     <h2>Commentaires ({{ prise.commentaires|length }})</h2>
 
     {% for commentaire in prise.commentaires %}
-        <div class="border rounded p-2 mb-2">
+        <div class="border rounded p-2 mb-2 bg-white">
             <p class="mb-1">
                 <strong>{{ commentaire.auteur.pseudo }}</strong>
                 <small class="text-muted">le {{ commentaire.createdAt|date('d/m/Y à H:i') }}</small>
@@ -35,13 +35,13 @@
             <p class="mb-1">{{ commentaire.contenu|nl2br }}</p>
 
             {% if app.user and (app.user == commentaire.auteur or is_granted('ROLE_ADMIN')) %}
-                <a href="{{ path('app_commentaire_modifier', {id: commentaire.id}) }}">Modifier</a>
+                <a href="{{ path('app_commentaire_modifier', {id: commentaire.id}) }}" class="btn btn-sm btn-outline-secondary">Modifier</a>
                 <form method="post"
                       action="{{ path('app_commentaire_supprimer', {id: commentaire.id}) }}"
                       onsubmit="return confirm('Supprimer ce commentaire ?');"
-                      style="display: inline;">
+                      class="d-inline">
                     <input type="hidden" name="_token" value="{{ csrf_token('supprimer_commentaire' ~ commentaire.id) }}">
-                    <button type="submit">Supprimer</button>
+                    <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
                 </form>
             {% endif %}
         </div>

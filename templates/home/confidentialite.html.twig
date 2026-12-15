@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Politique de confidentialité{% endblock %}
+
+{% block main %}
+    <h1>Politique de confidentialité</h1>
+
+    <p>Au Fil de l'Eau est un projet étudiant réalisé dans le cadre du module Symfony.</p>
+
+    <h2 class="h4 mt-4">Données collectées</h2>
+    <ul>
+        <li>Pour le compte : adresse email, pseudo et mot de passe (stocké haché, jamais en clair).</li>
+        <li>Le contenu que tu publies : prises, photos, commentaires et spots.</li>
+    </ul>
+    <p>Seul le pseudo est affiché publiquement, l'adresse email n'est jamais visible des autres utilisateurs.</p>
+
+    <h2 class="h4 mt-4">Pourquoi ?</h2>
+    <p>Ces données servent uniquement à te connecter et à afficher tes publications. Elles ne sont ni revendues ni transmises à des tiers.</p>
+
+    <h2 class="h4 mt-4">Cookies</h2>
+    <p>Le site utilise seulement un cookie de session, nécessaire pour rester connecté. Aucun cookie publicitaire ou de mesure d'audience.</p>
+
+    <h2 class="h4 mt-4">Tes droits</h2>
+    <p>
+        Conformément au RGPD, tu peux demander à consulter, modifier ou supprimer tes données.
+        Tu peux déjà supprimer toi-même tes prises et tes commentaires. Pour supprimer ton compte,
+        contacte l'administrateur du site.
+    </p>
+{% endblock %}
