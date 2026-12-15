@@ -26,8 +26,6 @@ class PriseController extends AbstractController
 
         $form->handleRequest($request);
 
-        $confirmation = null;
-
         if ($form->isSubmitted() && $form->isValid()) {
             // L'auteur n'est pas dans le formulaire : c'est l'utilisateur connecté
             $prise->setAuteur($this->getUser());
@@ -40,21 +38,20 @@ class PriseController extends AbstractController
             $em->persist($prise);
             $em->flush();
 
-            $confirmation = sprintf(
+            $this->addFlash('success', sprintf(
                 'Prise enregistrée en base (id %d) : %s de %s kg à %s.',
                 $prise->getId(),
                 $prise->getEspece(),
                 $prise->getPoids(),
                 $prise->getSpot()->getNom()
-            );
+            ));
 
-            $prise = new Prise();
-            $form = $this->createForm(PriseType::class, $prise);
+            // On redirige après l'envoi : sinon, actualiser la page enregistrerait la prise une 2e fois
+            return $this->redirectToRoute('app_prise_nouvelle');
         }
 
         return $this->render('prise/nouvelle.html.twig', [
             'form' => $form,
-            'confirmation' => $confirmation,
         ]);
     }
 

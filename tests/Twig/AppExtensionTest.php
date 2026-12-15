@@ -22,9 +22,9 @@ class AppExtensionTest extends TestCase
     {
         $extension = new AppExtension();
 
-        $resultat = $extension->formatPoids(4.2);
-
-        $this->assertEquals('4,2 kg', $resultat);
+        $this->assertEquals('4,2 kg', $extension->formatPoids(4.2));
+        $this->assertEquals('4,25 kg', $extension->formatPoids(4.25));
+        $this->assertEquals('10 kg', $extension->formatPoids(10));
     }
 
     public function testCategoriePrise(): void

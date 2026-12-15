@@ -6,9 +6,9 @@
 {% block main %}
     <h1>Ajouter une prise</h1>
 
-    {% if confirmation %}
-        {{ ui.alerte(confirmation, 'success') }}
-    {% endif %}
+    {% for message in app.flashes('success') %}
+        {{ ui.alerte(message, 'success') }}
+    {% endfor %}
 
     {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
 

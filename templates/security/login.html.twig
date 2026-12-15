@@ -7,7 +7,7 @@
 
     {% if error %}
         <div class="alert alert-danger">
-            Connexion refusée : {{ error.messageKey }}
+            Connexion refusée : {{ error.messageKey|trans(error.messageData, 'security') }}
         </div>
     {% endif %}
 

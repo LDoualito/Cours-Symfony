@@ -31,7 +31,8 @@ final class AppExtension extends AbstractExtension
             return number_format($kg * 1000, 0, ',', ' ') . ' g';
         }
 
-        return number_format($kg, 1, ',', ' ') . ' kg';
+        // 2 décimales comme dans le formulaire, sans les zéros inutiles (4,20 devient 4,2)
+        return rtrim(rtrim(number_format($kg, 2, ',', ' '), '0'), ',') . ' kg';
     }
 
     /**
