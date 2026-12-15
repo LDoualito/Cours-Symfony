@@ -1,0 +1,160 @@
+/* Couleurs du site */
+:root {
+    --vert: #10312e;
+    --vert-moyen: #1b5e57;
+    --vert-pale: #dcebe6;
+    --orange: #e4572e;
+    --fond: #f1f5f3;
+}
+
+body {
+    background-color: var(--fond);
+}
+
+main {
+    min-height: 70vh;
+}
+
+h1, h2, h3 {
+    color: var(--vert);
+    font-weight: 700;
+}
+
+main h1 {
+    margin-bottom: 16px;
+}
+
+main a:not(.btn) {
+    color: var(--vert-moyen);
+}
+
+/* Menu et pied de page (!important car Bootstrap en met aussi sur bg-primary et bg-dark) */
+.navbar.bg-primary {
+    background-color: var(--vert) !important;
+    border-bottom: 4px solid var(--orange);
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.navbar .nav-link,
+.navbar .navbar-text {
+    color: #dcebe6;
+}
+
+/* Aligne "Connecté : pseudo" avec les liens */
+.navbar .navbar-text {
+    display: block;
+}
+
+.navbar .nav-link:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+footer.bg-dark {
+    background-color: var(--vert) !important;
+}
+
+/* Bloc de bienvenue */
+.accueil {
+    background: linear-gradient(120deg, var(--vert), var(--vert-moyen));
+    border-radius: 12px !important;
+    color: white;
+}
+
+.accueil h1 {
+    color: white;
+}
+
+/* Boutons : on change les variables de Bootstrap */
+.btn-primary {
+    --bs-btn-bg: var(--vert-moyen);
+    --bs-btn-border-color: var(--vert-moyen);
+    --bs-btn-hover-bg: var(--vert);
+    --bs-btn-hover-border-color: var(--vert);
+    --bs-btn-active-bg: var(--vert);
+    --bs-btn-active-border-color: var(--vert);
+    --bs-btn-focus-shadow-rgb: 27, 94, 87;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--vert-moyen);
+    --bs-btn-border-color: var(--vert-moyen);
+    --bs-btn-hover-bg: var(--vert-moyen);
+    --bs-btn-hover-border-color: var(--vert-moyen);
+    --bs-btn-active-bg: var(--vert);
+    --bs-btn-active-border-color: var(--vert);
+    --bs-btn-focus-shadow-rgb: 27, 94, 87;
+}
+
+.accueil .btn {
+    --bs-btn-color: var(--vert);
+    --bs-btn-bg: white;
+    --bs-btn-border-color: white;
+    --bs-btn-hover-color: var(--vert);
+    --bs-btn-hover-bg: var(--vert-pale);
+    --bs-btn-hover-border-color: var(--vert-pale);
+}
+
+.accueil .btn-outline-primary {
+    --bs-btn-color: white;
+    --bs-btn-bg: transparent;
+}
+
+/* Cartes des prises et des spots */
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 8px 20px rgba(16, 49, 46, 0.2) !important;
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-footer {
+    border-top-color: var(--vert-pale);
+}
+
+main .img-fluid {
+    border-radius: 12px;
+}
+
+.badge.bg-info {
+    background-color: var(--vert-pale) !important;
+}
+
+.alert-info {
+    background-color: var(--vert-pale);
+    border-color: var(--vert-pale);
+    color: var(--vert);
+}
+
+/* Formulaires avec des champs (pas les petits boutons Supprimer) */
+main form:has(.form-control) {
+    max-width: 700px;
+    padding: 24px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(16, 49, 46, 0.1);
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--vert-moyen);
+    box-shadow: 0 0 0 4px rgba(27, 94, 87, 0.25);
+}
+
+.form-check-input:checked {
+    background-color: var(--vert-moyen);
+    border-color: var(--vert-moyen);
+}
