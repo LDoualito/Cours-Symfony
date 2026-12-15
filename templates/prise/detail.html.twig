@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ prise.espece }}{% endblock %}
+
+{% block main %}
+    <h1>
+        {{ prise.espece }} — {{ prise.poids|poids }}
+        {% if prise.record %}<span class="badge bg-warning text-dark">Record</span>{% endif %}
+    </h1>
+
+    {% if prise.photo %}
+        <img src="{{ asset('uploads/photos/' ~ prise.photo) }}" alt="Photo : {{ prise.espece }} de {{ prise.poids }} kg" class="img-fluid mb-3" style="max-width: 500px;">
+    {% endif %}
+
+    <p>
+        Pêché à <a href="{{ path('app_spot_detail', {id: prise.spot.id}) }}">{{ prise.spot.nom }}</a>
+        le {{ prise.date|date('d/m/Y') }} par {{ prise.auteur.pseudo }}
+        <em>({{ categorie_prise(prise.poids) }})</em>
+    </p>
+
+    {% if prise.commentaire %}
+        <p>{{ prise.commentaire|nl2br }}</p>
+    {% endif %}
+
+    <p><a href="{{ path('app_prises') }}" class="btn btn-secondary">Retour aux prises</a></p>
+
+    <h2>Commentaires ({{ prise.commentaires|length }})</h2>
+
+    {% for commentaire in prise.commentaires %}
+        <div class="border rounded p-2 mb-2">
+            <p class="mb-1">
+                <strong>{{ commentaire.auteur.pseudo }}</strong>
+                <small class="text-muted">le {{ commentaire.createdAt|date('d/m/Y à H:i') }}</small>
+            </p>
+            <p class="mb-1">{{ commentaire.contenu|nl2br }}</p>
+
+            {% if app.user and (app.user == commentaire.auteur or is_granted('ROLE_ADMIN')) %}
+                <a href="{{ path('app_commentaire_modifier', {id: commentaire.id}) }}">Modifier</a>
+                <form method="post"
+                      action="{{ path('app_commentaire_supprimer', {id: commentaire.id}) }}"
+                      onsubmit="return confirm('Supprimer ce commentaire ?');"
+                      style="display: inline;">
+                    <input type="hidden" name="_token" value="{{ csrf_token('supprimer_commentaire' ~ commentaire.id) }}">
+                    <button type="submit">Supprimer</button>
+                </form>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>Pas encore de commentaire.</p>
+    {% endfor %}
+
+    {% if app.user %}
+        <h3>Ajouter un commentaire</h3>
+        {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+            {{ form_row(form.contenu) }}
+            <button type="submit" class="btn btn-primary">Publier</button>
+        {{ form_end(form) }}
+    {% else %}
+        <p><a href="{{ path('app_login') }}">Connecte-toi</a> pour laisser un commentaire.</p>
+    {% endif %}
+{% endblock %}
