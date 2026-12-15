@@ -19,15 +19,16 @@ class UserFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $comptes = [
-            ['email' => 'admin@peche.fr', 'roles' => ['ROLE_ADMIN']],
-            ['email' => 'jean@peche.fr', 'roles' => []],
-            ['email' => 'marie@peche.fr', 'roles' => []],
-            ['email' => 'paul@peche.fr', 'roles' => []],
+            ['email' => 'admin@peche.fr', 'pseudo' => 'Admin', 'roles' => ['ROLE_ADMIN']],
+            ['email' => 'jean@peche.fr', 'pseudo' => 'Jean', 'roles' => []],
+            ['email' => 'marie@peche.fr', 'pseudo' => 'Marie', 'roles' => []],
+            ['email' => 'paul@peche.fr', 'pseudo' => 'Paul', 'roles' => []],
         ];
 
         foreach ($comptes as $compte) {
             $user = new User();
             $user->setEmail($compte['email']);
+            $user->setPseudo($compte['pseudo']);
             $user->setRoles($compte['roles']);
 
             // On hache le mot de passe AVANT de persister l'utilisateur
@@ -35,6 +36,10 @@ class UserFixtures extends Fixture
             $user->setPassword($hash);
 
             $manager->persist($user);
+
+            // On garde une référence vers chaque utilisateur (ex : "user_Jean")
+            // pour pouvoir le récupérer dans SpotFixtures
+            $this->addReference('user_' . $compte['pseudo'], $user);
         }
 
         $manager->flush();

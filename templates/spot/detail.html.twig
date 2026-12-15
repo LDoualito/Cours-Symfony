@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+{% import 'macros/_ui.html.twig' as ui %}
+
+{% block title %}{{ spot.nom }}{% endblock %}
+
+{% block main %}
+    <h1>{{ spot.nom }} <small>({{ spot.typeEau }})</small></h1>
+
+    {% if spot.description %}
+        <p>{{ spot.description|nl2br }}</p>
+    {% else %}
+        <p><em>Pas encore de description pour ce spot.</em></p>
+    {% endif %}
+
+    <h2>Prises sur ce spot ({{ spot.prises|length }})</h2>
+
+    <ul>
+        {% for prise in spot.prises %}
+            {{ ui.prise(prise) }}
+        {% else %}
+            <li>Aucune prise sur ce spot pour le moment.</li>
+        {% endfor %}
+    </ul>
+
+    <p>
+        <a href="{{ path('app_spots') }}" class="btn btn-secondary">Retour aux spots</a>
+
+        {% if app.user %}
+            <a href="{{ path('app_spot_modifier', {id: spot.id}) }}" class="btn btn-primary">Modifier</a>
+        {% endif %}
+    </p>
+
+    {# Seul l'admin peut supprimer, et seulement si aucune prise n'est liée au spot #}
+    {% if is_granted('ROLE_ADMIN') %}
+        {% if spot.prises is empty %}
+            <form method="post"
+                  action="{{ path('app_spot_supprimer', {id: spot.id}) }}"
+                  onsubmit="return confirm('Supprimer définitivement ce spot ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ spot.id) }}">
+                <button type="submit" class="btn btn-danger">Supprimer le spot</button>
+            </form>
+        {% else %}
+            <p><small>Pour supprimer ce spot, il faut d'abord supprimer ses prises.</small></p>
+        {% endif %}
+    {% endif %}
+{% endblock %}

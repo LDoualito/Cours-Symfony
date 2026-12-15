@@ -53,6 +53,10 @@ class Prise
     #[ORM\Column]
     private bool $record = false;
 
+    #[ORM\ManyToOne(inversedBy: 'prises')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?User $auteur = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -126,6 +130,18 @@ class Prise
     public function setRecord(bool $record): static
     {
         $this->record = $record;
+
+        return $this;
+    }
+
+    public function getAuteur(): ?User
+    {
+        return $this->auteur;
+    }
+
+    public function setAuteur(?User $auteur): static
+    {
+        $this->auteur = $auteur;
 
         return $this;
     }
