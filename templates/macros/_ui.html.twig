@@ -1,5 +1,9 @@
 {% macro prise(p) %}
     <li>
+        {% if p.photo %}
+            <img src="{{ asset('uploads/photos/' ~ p.photo) }}" alt="Photo : {{ p.espece }} de {{ p.poids }} kg" width="120">
+        {% endif %}
+
         {% if p.record %}
             <strong>{{ p.espece|upper }} — RECORD</strong>
         {% else %}
