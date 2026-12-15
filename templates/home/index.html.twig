@@ -1,12 +1,18 @@
 {% extends 'base.html.twig' %}
 {% import 'macros/_ui.html.twig' as ui %}
 
-{% block title %} Accueil {% endblock %}
+{% block title %}Accueil{% endblock %}
 
 {% block main %}
-    <h1>Bienvenue sur mon application de pêche</h1>
+    <div class="p-4 p-md-5 mb-4 bg-white rounded shadow-sm">
+        <h1 class="display-6">Bienvenue sur Au Fil de l'Eau</h1>
+        <p class="lead">Partage tes plus belles prises, découvre les meilleurs spots et échange avec les autres pêcheurs.</p>
 
-    {{ ui.alerte('Nouveau : consulte mes dernières prises !', 'succes') }}
+        <a href="{{ path('app_prises') }}" class="btn btn-primary">Voir les prises</a>
+        <a href="{{ path('app_spots') }}" class="btn btn-outline-primary">Voir les spots</a>
+    </div>
 
-    <p>Utilise le menu ci-dessus pour naviguer entre les pages.</p>
+    {% if not app.user %}
+        {{ ui.alerte('Connecte-toi pour ajouter tes prises et commenter celles des autres.') }}
+    {% endif %}
 {% endblock %}

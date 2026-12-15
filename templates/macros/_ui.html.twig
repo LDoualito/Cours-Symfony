@@ -1,39 +1,47 @@
 {% macro prise(p) %}
-    <li>
-        {% if p.photo %}
-            <img src="{{ asset('uploads/photos/' ~ p.photo) }}" alt="Photo : {{ p.espece }} de {{ p.poids }} kg" width="120">
-        {% endif %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            {% if p.photo %}
+                <img src="{{ asset('uploads/photos/' ~ p.photo) }}" class="card-img-top" alt="Photo : {{ p.espece }} de {{ p.poids }} kg">
+            {% endif %}
 
-        {% if p.record %}
-            <strong>{{ p.espece|upper }} — RECORD</strong>
-        {% else %}
-            {{ p.espece }}
-        {% endif %}
-        — {{ p.poids|poids }}
-        <em>({{ categorie_prise(p.poids) }})</em>
-        à {{ p.spot.nom }}
-        le {{ p.date|date('d/m/Y') }}
-        par {{ p.auteur.pseudo }}
-        — <a href="{{ path('app_prise_detail', {id: p.id}) }}">Voir ({{ p.commentaires|length }} commentaire(s))</a>
+            <div class="card-body">
+                <h2 class="card-title h5">
+                    {{ p.espece|capitalize }}
+                    {% if p.record %}<span class="badge bg-warning text-dark">Record</span>{% endif %}
+                </h2>
+                <p class="card-text mb-1">
+                    {{ p.poids|poids }} <em>({{ categorie_prise(p.poids) }})</em>
+                </p>
+                <p class="card-text small text-muted">
+                    {{ p.spot.nom }} — le {{ p.date|date('d/m/Y') }} — par {{ p.auteur.pseudo }}
+                </p>
+            </div>
 
-        {# Les boutons ne s'affichent que pour l'auteur de la prise ou un admin #}
-        {% if app.user and (app.user == p.auteur or is_granted('ROLE_ADMIN')) %}
-            <a href="{{ path('app_prise_modifier', {id: p.id}) }}">Modifier</a>
+            <div class="card-footer bg-white">
+                <a href="{{ path('app_prise_detail', {id: p.id}) }}" class="btn btn-sm btn-outline-primary">
+                    Voir ({{ p.commentaires|length }} commentaire(s))
+                </a>
 
-            <form method="post"
-                  action="{{ path('app_prise_supprimer', {id: p.id}) }}"
-                  onsubmit="return confirm('Supprimer définitivement cette prise ?');"
-                  style="display: inline;">
-                <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ p.id) }}">
-                <button type="submit">Supprimer</button>
-            </form>
-        {% endif %}
+                {# Les boutons ne s'affichent que pour l'auteur de la prise ou un admin #}
+                {% if app.user and (app.user == p.auteur or is_granted('ROLE_ADMIN')) %}
+                    <a href="{{ path('app_prise_modifier', {id: p.id}) }}" class="btn btn-sm btn-outline-secondary">Modifier</a>
 
-    </li>
+                    <form method="post"
+                          action="{{ path('app_prise_supprimer', {id: p.id}) }}"
+                          onsubmit="return confirm('Supprimer définitivement cette prise ?');"
+                          class="d-inline">
+                        <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ p.id) }}">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
 {% endmacro %}
 
 {% macro alerte(message, type = 'info') %}
-    <div class="alerte alerte-{{ type }}">
-        <strong>{{ type|upper }}</strong> — {{ message }}
+    <div class="alert alert-{{ type }}" role="alert">
+        {{ message }}
     </div>
 {% endmacro %}

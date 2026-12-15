@@ -1,21 +1,27 @@
 {% extends 'base.html.twig' %}
 {% import 'macros/_ui.html.twig' as ui %}
 
-{% block title %} Mes prises {% endblock %}
+{% block title %}Les prises{% endblock %}
 
 {% block main %}
-    <h1> Prises </h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <h1>Les prises</h1>
+        {% if app.user %}
+            <a href="{{ path('app_prise_nouvelle') }}" class="btn btn-primary">Ajouter une prise</a>
+        {% endif %}
+    </div>
 
     <p>
         {{ prises|length }} prises enregistrées,
         dont {{ prises|filter(p => p.record)|length }} record(s).
     </p>
 
-    <ul>
+    {# 1 carte par ligne sur mobile, 2 sur tablette, 3 sur ordinateur #}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         {% for prise in prises %}
             {{ ui.prise(prise) }}
         {% else %}
-            <li>Aucune prise pour le moment.</li>
+            <p>Aucune prise pour le moment.</p>
         {% endfor %}
-    </ul>
+    </div>
 {% endblock %}

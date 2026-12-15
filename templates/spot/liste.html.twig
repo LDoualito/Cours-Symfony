@@ -3,33 +3,38 @@
 {% block title %}Les spots{% endblock %}
 
 {% block main %}
-    <h1>Les spots de pêche</h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+        <h1>Les spots de pêche</h1>
+        {% if app.user %}
+            <a href="{{ path('app_spot_nouveau') }}" class="btn btn-primary">Ajouter un spot</a>
+        {% endif %}
+    </div>
 
     <p>{{ spots|length }} spots référencés.</p>
 
-    {% if app.user %}
-        <p><a href="{{ path('app_spot_nouveau') }}" class="btn btn-primary">Ajouter un spot</a></p>
-    {% endif %}
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        {% for spot in spots %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title h5">{{ spot.nom }}</h2>
+                        <p><span class="badge bg-info text-dark">{{ spot.typeEau }}</span></p>
 
-    {% for spot in spots %}
-        <section class="mb-4">
-            <h2>{{ spot.nom }} <small>({{ spot.typeEau }})</small></h2>
-
-            {% if spot.description %}
-                {# On coupe les longues descriptions, le texte complet est sur la page du spot #}
-                {% if spot.description|length > 120 %}
-                    <p>{{ spot.description|slice(0, 120) }}...</p>
-                {% else %}
-                    <p>{{ spot.description }}</p>
-                {% endif %}
-            {% endif %}
-
-            <p>
-                {{ spot.prises|length }} prise(s) enregistrée(s) sur ce spot.
-                <a href="{{ path('app_spot_detail', {id: spot.id}) }}">Voir le spot</a>
-            </p>
-        </section>
-    {% else %}
-        <p>Aucun spot référencé.</p>
-    {% endfor %}
+                        {# On coupe les longues descriptions, le texte complet est sur la page du spot #}
+                        {% if spot.description|length > 120 %}
+                            <p class="card-text">{{ spot.description|slice(0, 120) }}...</p>
+                        {% elseif spot.description %}
+                            <p class="card-text">{{ spot.description }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                        <small class="text-muted">{{ spot.prises|length }} prise(s)</small>
+                        <a href="{{ path('app_spot_detail', {id: spot.id}) }}" class="btn btn-sm btn-outline-primary">Voir le spot</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <p>Aucun spot référencé.</p>
+        {% endfor %}
+    </div>
 {% endblock %}

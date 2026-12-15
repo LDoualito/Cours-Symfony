@@ -14,13 +14,13 @@
 
     <h2>Prises sur ce spot ({{ spot.prises|length }})</h2>
 
-    <ul>
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
         {% for prise in spot.prises %}
             {{ ui.prise(prise) }}
         {% else %}
-            <li>Aucune prise sur ce spot pour le moment.</li>
+            <p>Aucune prise sur ce spot pour le moment.</p>
         {% endfor %}
-    </ul>
+    </div>
 
     <p>
         <a href="{{ path('app_spots') }}" class="btn btn-secondary">Retour aux spots</a>
