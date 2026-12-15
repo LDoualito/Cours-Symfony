@@ -29,10 +29,10 @@ class SpotFixtures extends Fixture implements DependentFixtureInterface
     public function load(ObjectManager $manager): void
     {
         $listeSpots = [
-            ['nom' => 'Lac du Der', 'typeEau' => 'Lac', 'photo' => 'spot-lac.jpg', 'description' => "Le plus grand lac artificiel de France. Beaucoup de brochets et de sandres, attention au vent."],
-            ['nom' => 'Étang de la Forge', 'typeEau' => 'Étang', 'photo' => 'spot-etang.jpg', 'description' => "Petit étang calme, idéal pour la carpe et le gardon."],
-            ['nom' => 'La Moselle à Pont-à-Mousson', 'typeEau' => 'Rivière', 'photo' => 'spot-riviere.jpg', 'description' => "Courant assez fort, bons postes près des piles du pont."],
-            ['nom' => 'Canal de la Marne au Rhin', 'typeEau' => 'Canal', 'photo' => 'spot-canal.jpg', 'description' => null],
+            ['nom' => 'Lac du Der', 'typeEau' => 'Lac', 'photo' => 'spot-lac.webp', 'description' => "Le plus grand lac artificiel de France. Beaucoup de brochets et de sandres, attention au vent."],
+            ['nom' => 'Étang de la Forge', 'typeEau' => 'Étang', 'photo' => 'spot-etang.webp', 'description' => "Petit étang calme, idéal pour la carpe et le gardon."],
+            ['nom' => 'La Moselle à Pont-à-Mousson', 'typeEau' => 'Rivière', 'photo' => 'spot-riviere.webp', 'description' => "Courant assez fort, bons postes près des piles du pont."],
+            ['nom' => 'Canal de la Marne au Rhin', 'typeEau' => 'Canal', 'photo' => 'spot-canal.webp', 'description' => null],
         ];
 
         // On garde les spots créés dans un tableau pour pouvoir y rattacher des prises ensuite
@@ -51,11 +51,11 @@ class SpotFixtures extends Fixture implements DependentFixtureInterface
 
         // Quelques prises de démo, l'index correspond à la position du spot dans $spots
         $listePrises = [
-            ['espece' => 'Brochet', 'poids' => 6.8, 'spot' => 0, 'auteur' => 'Jean', 'photo' => 'brochet.jpg', 'date' => '2026-10-12', 'record' => true, 'commentaire' => 'Pris au leurre souple en bordure de roseaux.'],
-            ['espece' => 'Sandre', 'poids' => 2.4, 'spot' => 0, 'auteur' => 'Marie', 'photo' => 'sandre.jpg', 'date' => '2026-10-19', 'record' => false, 'commentaire' => null],
-            ['espece' => 'Carpe commune', 'poids' => 12.3, 'spot' => 1, 'auteur' => 'Paul', 'photo' => 'carpe.jpg', 'date' => '2026-09-28', 'record' => true, 'commentaire' => 'Combat de 20 minutes, remise à l\'eau.'],
+            ['espece' => 'Brochet', 'poids' => 6.8, 'spot' => 0, 'auteur' => 'Jean', 'photo' => 'brochet.webp', 'date' => '2026-10-12', 'record' => true, 'commentaire' => 'Pris au leurre souple en bordure de roseaux.'],
+            ['espece' => 'Sandre', 'poids' => 2.4, 'spot' => 0, 'auteur' => 'Marie', 'photo' => 'sandre.webp', 'date' => '2026-10-19', 'record' => false, 'commentaire' => null],
+            ['espece' => 'Carpe commune', 'poids' => 12.3, 'spot' => 1, 'auteur' => 'Paul', 'photo' => 'carpe.webp', 'date' => '2026-09-28', 'record' => true, 'commentaire' => 'Combat de 20 minutes, remise à l\'eau.'],
             ['espece' => 'Gardon', 'poids' => 0.35, 'spot' => 1, 'auteur' => 'Jean', 'photo' => 'gardon.jpg', 'date' => '2026-11-02', 'record' => false, 'commentaire' => null],
-            ['espece' => 'Perche', 'poids' => 0.6, 'spot' => 2, 'auteur' => 'Marie', 'photo' => 'perche.jpg', 'date' => '2026-11-08', 'record' => false, 'commentaire' => 'Au pied du pont, petite cuillère.'],
+            ['espece' => 'Perche', 'poids' => 0.6, 'spot' => 2, 'auteur' => 'Marie', 'photo' => 'perche.webp', 'date' => '2026-11-08', 'record' => false, 'commentaire' => 'Au pied du pont, petite cuillère.'],
         ];
 
         $prises = [];
