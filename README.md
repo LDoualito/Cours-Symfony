@@ -7,7 +7,7 @@ Les pêcheurs peuvent partager leurs prises (avec photo), référencer des spots
 ## Fonctionnalités
 
 - **3 CRUD** : Prises, Spots et Commentaires
-- **Upload** d'une photo pour chaque prise (JPG, PNG ou WEBP, 2 Mo max)
+- **Upload** d'une photo pour chaque prise et chaque spot (JPG, PNG ou WEBP, 2 Mo max)
 - **Inscription** (`/inscription`) avec acceptation de la politique de confidentialité
 - **Authentification** avec deux rôles :
   - `ROLE_USER` : ajoute des prises, des spots et des commentaires, et modifie / supprime les siens
@@ -85,6 +85,6 @@ php bin/phpunit
 - `src/Form` : PriseType, SpotType, CommentaireType
 - `src/Service/FileUploader.php` : enregistre les photos dans `public/uploads/photos`
 - `src/Twig/AppExtension.php` : filtre `poids` et fonction `categorie_prise`
-- `src/DataFixtures` : utilisateurs, spots, prises et commentaires de démo
+- `src/DataFixtures` : utilisateurs, spots, prises et commentaires de démo (les images de démo sont dans `src/DataFixtures/images` et sont copiées dans `public/uploads/photos` au chargement des fixtures)
 - `templates` : vues Twig (layout de base, menu, macros)
 - `tests` : test unitaire de l'extension Twig et test fonctionnel du HomeController

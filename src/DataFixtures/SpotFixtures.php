@@ -12,6 +12,11 @@ use Doctrine\Persistence\ObjectManager;
 
 class SpotFixtures extends Fixture implements DependentFixtureInterface
 {
+    public function __construct(
+        private string $photosDirectory,
+    ) {
+    }
+
     // Les fixtures sont chargées par ordre alphabétique : sans ça, SpotFixtures
     // passerait avant UserFixtures et les auteurs des prises n'existeraient pas encore
     public function getDependencies(): array
@@ -24,10 +29,10 @@ class SpotFixtures extends Fixture implements DependentFixtureInterface
     public function load(ObjectManager $manager): void
     {
         $listeSpots = [
-            ['nom' => 'Lac du Der', 'typeEau' => 'Lac', 'description' => "Le plus grand lac artificiel de France. Beaucoup de brochets et de sandres, attention au vent."],
-            ['nom' => 'Étang de la Forge', 'typeEau' => 'Étang', 'description' => "Petit étang calme, idéal pour la carpe et le gardon."],
-            ['nom' => 'La Moselle à Pont-à-Mousson', 'typeEau' => 'Rivière', 'description' => "Courant assez fort, bons postes près des piles du pont."],
-            ['nom' => 'Canal de la Marne au Rhin', 'typeEau' => 'Canal', 'description' => null],
+            ['nom' => 'Lac du Der', 'typeEau' => 'Lac', 'photo' => 'spot-lac.jpg', 'description' => "Le plus grand lac artificiel de France. Beaucoup de brochets et de sandres, attention au vent."],
+            ['nom' => 'Étang de la Forge', 'typeEau' => 'Étang', 'photo' => 'spot-etang.jpg', 'description' => "Petit étang calme, idéal pour la carpe et le gardon."],
+            ['nom' => 'La Moselle à Pont-à-Mousson', 'typeEau' => 'Rivière', 'photo' => 'spot-riviere.jpg', 'description' => "Courant assez fort, bons postes près des piles du pont."],
+            ['nom' => 'Canal de la Marne au Rhin', 'typeEau' => 'Canal', 'photo' => 'spot-canal.jpg', 'description' => null],
         ];
 
         // On garde les spots créés dans un tableau pour pouvoir y rattacher des prises ensuite
@@ -38,6 +43,7 @@ class SpotFixtures extends Fixture implements DependentFixtureInterface
             $spot->setNom($infos['nom']);
             $spot->setTypeEau($infos['typeEau']);
             $spot->setDescription($infos['description']);
+            $spot->setPhoto($this->copierPhoto($infos['photo']));
 
             $manager->persist($spot);
             $spots[] = $spot;
@@ -45,11 +51,11 @@ class SpotFixtures extends Fixture implements DependentFixtureInterface
 
         // Quelques prises de démo, l'index correspond à la position du spot dans $spots
         $listePrises = [
-            ['espece' => 'Brochet', 'poids' => 6.8, 'spot' => 0, 'auteur' => 'Jean', 'date' => '2026-10-12', 'record' => true, 'commentaire' => 'Pris au leurre souple en bordure de roseaux.'],
-            ['espece' => 'Sandre', 'poids' => 2.4, 'spot' => 0, 'auteur' => 'Marie', 'date' => '2026-10-19', 'record' => false, 'commentaire' => null],
-            ['espece' => 'Carpe commune', 'poids' => 12.3, 'spot' => 1, 'auteur' => 'Paul', 'date' => '2026-09-28', 'record' => true, 'commentaire' => 'Combat de 20 minutes, remise à l\'eau.'],
-            ['espece' => 'Gardon', 'poids' => 0.35, 'spot' => 1, 'auteur' => 'Jean', 'date' => '2026-11-02', 'record' => false, 'commentaire' => null],
-            ['espece' => 'Perche', 'poids' => 0.6, 'spot' => 2, 'auteur' => 'Marie', 'date' => '2026-11-08', 'record' => false, 'commentaire' => 'Au pied du pont, petite cuillère.'],
+            ['espece' => 'Brochet', 'poids' => 6.8, 'spot' => 0, 'auteur' => 'Jean', 'photo' => 'brochet.jpg', 'date' => '2026-10-12', 'record' => true, 'commentaire' => 'Pris au leurre souple en bordure de roseaux.'],
+            ['espece' => 'Sandre', 'poids' => 2.4, 'spot' => 0, 'auteur' => 'Marie', 'photo' => 'sandre.jpg', 'date' => '2026-10-19', 'record' => false, 'commentaire' => null],
+            ['espece' => 'Carpe commune', 'poids' => 12.3, 'spot' => 1, 'auteur' => 'Paul', 'photo' => 'carpe.jpg', 'date' => '2026-09-28', 'record' => true, 'commentaire' => 'Combat de 20 minutes, remise à l\'eau.'],
+            ['espece' => 'Gardon', 'poids' => 0.35, 'spot' => 1, 'auteur' => 'Jean', 'photo' => 'gardon.jpg', 'date' => '2026-11-02', 'record' => false, 'commentaire' => null],
+            ['espece' => 'Perche', 'poids' => 0.6, 'spot' => 2, 'auteur' => 'Marie', 'photo' => 'perche.jpg', 'date' => '2026-11-08', 'record' => false, 'commentaire' => 'Au pied du pont, petite cuillère.'],
         ];
 
         $prises = [];
@@ -63,6 +69,7 @@ class SpotFixtures extends Fixture implements DependentFixtureInterface
             $prise->setDate(new \DateTime($infos['date']));
             $prise->setRecord($infos['record']);
             $prise->setCommentaire($infos['commentaire']);
+            $prise->setPhoto($this->copierPhoto($infos['photo']));
 
             $manager->persist($prise);
             $prises[] = $prise;
@@ -86,5 +93,17 @@ class SpotFixtures extends Fixture implements DependentFixtureInterface
         }
 
         $manager->flush();
+    }
+
+    // Copie une image de démo (dossier images/ à côté de ce fichier) dans le dossier des uploads
+    private function copierPhoto(string $nomFichier): string
+    {
+        if (!is_dir($this->photosDirectory)) {
+            mkdir($this->photosDirectory, 0777, true);
+        }
+
+        copy(__DIR__ . '/images/' . $nomFichier, $this->photosDirectory . '/' . $nomFichier);
+
+        return $nomFichier;
     }
 }

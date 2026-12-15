@@ -40,6 +40,9 @@ class Spot
     #[ORM\OneToMany(mappedBy: 'spot', targetEntity: Prise::class)]
     private Collection $prises;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $photo = null;
+
     public function __construct()
     {
         $this->prises = new ArrayCollection();
@@ -118,5 +121,17 @@ class Spot
     public function __toString(): string
     {
         return $this->nom ?? '';
+    }
+
+    public function getPhoto(): ?string
+    {
+        return $this->photo;
+    }
+
+    public function setPhoto(?string $photo): static
+    {
+        $this->photo = $photo;
+
+        return $this;
     }
 }
