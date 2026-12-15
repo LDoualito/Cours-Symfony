@@ -5,6 +5,13 @@
 {% block main %}
     <h1>Modifier : {{ prise.espece }}</h1>
 
+    {% if prise.photo %}
+        <p>
+            Photo actuelle :<br>
+            <img src="{{ asset('uploads/photos/' ~ prise.photo) }}" alt="Photo actuelle : {{ prise.espece }}" width="200">
+        </p>
+    {% endif %}
+
     {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
 
         {{ form_errors(form) }}
@@ -15,6 +22,7 @@
         {{ form_row(form.date) }}
         {{ form_row(form.commentaire) }}
         {{ form_row(form.record) }}
+        {{ form_row(form.photo) }}
 
         <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
         <a href="{{ path('app_prises') }}" class="btn btn-secondary">Annuler</a>

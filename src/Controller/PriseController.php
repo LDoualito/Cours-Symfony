@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Prise;
 use App\Form\PriseType;
 use App\Repository\PriseRepository;
+use App\Service\FileUploader;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -14,7 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 class PriseController extends AbstractController
 {
     #[Route('/prises/nouvelle', name: 'app_prise_nouvelle')]
-    public function nouvelle(Request $request, EntityManagerInterface $em): Response
+    public function nouvelle(Request $request, EntityManagerInterface $em, FileUploader $fileUploader): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
@@ -28,6 +29,11 @@ class PriseController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             // L'auteur n'est pas dans le formulaire : c'est l'utilisateur connecté
             $prise->setAuteur($this->getUser());
+
+            $photoFile = $form->get('photo')->getData();
+            if ($photoFile) {
+                $prise->setPhoto($fileUploader->upload($photoFile));
+            }
 
             $em->persist($prise);
             $em->flush();
@@ -62,7 +68,7 @@ class PriseController extends AbstractController
 
 
     #[Route('/prises/{id}/modifier', name: 'app_prise_modifier')]
-    public function modifier(Prise $prise, Request $request, EntityManagerInterface $em): Response
+    public function modifier(Prise $prise, Request $request, EntityManagerInterface $em, FileUploader $fileUploader): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
@@ -76,6 +82,12 @@ class PriseController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // Si aucune nouvelle photo n'est envoyée, on garde l'ancienne
+            $photoFile = $form->get('photo')->getData();
+            if ($photoFile) {
+                $prise->setPhoto($fileUploader->upload($photoFile));
+            }
+
             $em->flush();
 
             return $this->redirectToRoute('app_prises');

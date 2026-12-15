@@ -8,11 +8,13 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\File;
 
 class PriseType extends AbstractType
 {
@@ -53,6 +55,19 @@ class PriseType extends AbstractType
             ->add('record', CheckboxType::class, [
                 'label' => 'Est-ce un record personnel ?',
                 'required' => false,
+            ])
+            // mapped false : le fichier n'est pas stocké tel quel dans l'entité, seulement son nom
+            ->add('photo', FileType::class, [
+                'label' => 'Photo de la prise (JPG, PNG ou WEBP, 2 Mo max)',
+                'mapped' => false,
+                'required' => false,
+                'constraints' => [
+                    new File(
+                        maxSize: '2M',
+                        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+                        mimeTypesMessage: 'Merci d\'envoyer une image JPG, PNG ou WEBP.',
+                    ),
+                ],
             ]);
     }
 
