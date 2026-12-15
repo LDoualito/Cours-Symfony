@@ -80,9 +80,9 @@ php bin/phpunit
 
 ## Organisation du code
 
-- `src/Controller` : HomeController, PriseController, SpotController, CommentaireController, SecurityController
+- `src/Controller` : HomeController, PriseController, SpotController, CommentaireController, RegistrationController, SecurityController
 - `src/Entity` : User, Prise, Spot, Commentaire
-- `src/Form` : PriseType, SpotType, CommentaireType
+- `src/Form` : PriseType, SpotType, CommentaireType, RegistrationFormType
 - `src/Service/FileUploader.php` : enregistre les photos dans `public/uploads/photos`
 - `src/Twig/AppExtension.php` : filtre `poids` et fonction `categorie_prise`
 - `src/DataFixtures` : utilisateurs, spots, prises et commentaires de démo (les images de démo sont dans `src/DataFixtures/images` et sont copiées dans `public/uploads/photos` au chargement des fixtures)
