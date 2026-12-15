@@ -36,6 +36,7 @@
             <form method="post"
                   action="{{ path('app_spot_supprimer', {id: spot.id}) }}"
                   onsubmit="return confirm('Supprimer définitivement ce spot ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ spot.id) }}">
                 <button type="submit" class="btn btn-danger">Supprimer le spot</button>
             </form>
         {% else %}

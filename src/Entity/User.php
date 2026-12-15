@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -30,6 +32,20 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
      */
     #[ORM\Column]
     private ?string $password = null;
+
+    #[ORM\Column(length: 50)]
+    private ?string $pseudo = null;
+
+    /**
+     * @var Collection<int, Prise>
+     */
+    #[ORM\OneToMany(targetEntity: Prise::class, mappedBy: 'auteur')]
+    private Collection $prises;
+
+    public function __construct()
+    {
+        $this->prises = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -110,5 +126,47 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function eraseCredentials(): void
     {
         // @deprecated, to be removed when upgrading to Symfony 8
+    }
+
+    public function getPseudo(): ?string
+    {
+        return $this->pseudo;
+    }
+
+    public function setPseudo(string $pseudo): static
+    {
+        $this->pseudo = $pseudo;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Prise>
+     */
+    public function getPrises(): Collection
+    {
+        return $this->prises;
+    }
+
+    public function addPrise(Prise $prise): static
+    {
+        if (!$this->prises->contains($prise)) {
+            $this->prises->add($prise);
+            $prise->setAuteur($this);
+        }
+
+        return $this;
+    }
+
+    public function removePrise(Prise $prise): static
+    {
+        if ($this->prises->removeElement($prise)) {
+            // set the owning side to null (unless already changed)
+            if ($prise->getAuteur() === $this) {
+                $prise->setAuteur(null);
+            }
+        }
+
+        return $this;
     }
 }

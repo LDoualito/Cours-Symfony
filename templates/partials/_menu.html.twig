@@ -11,7 +11,7 @@
     <a href="{{ path('app_hello', {'name': 'pecheur'}) }}">Bonjour</a>
 
     {% if app.user %}
-        <span>Connecté : {{ app.user.userIdentifier }}</span>
+        <span>Connecté : {{ app.user.pseudo }}</span>
         <a href="{{ path('app_logout') }}">Se déconnecter</a>
     {% else %}
         <a href="{{ path('app_login') }}">Connexion</a>

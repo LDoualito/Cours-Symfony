@@ -9,16 +9,17 @@
         <em>({{ categorie_prise(p.poids) }})</em>
         à {{ p.spot.nom }}
         le {{ p.date|date('d/m/Y') }}
+        par {{ p.auteur.pseudo }}
 
-        {% if app.user %}
+        {# Les boutons ne s'affichent que pour l'auteur de la prise ou un admin #}
+        {% if app.user and (app.user == p.auteur or is_granted('ROLE_ADMIN')) %}
             <a href="{{ path('app_prise_modifier', {id: p.id}) }}">Modifier</a>
-        {% endif %}
 
-        {% if is_granted('ROLE_ADMIN') %}
             <form method="post"
                   action="{{ path('app_prise_supprimer', {id: p.id}) }}"
                   onsubmit="return confirm('Supprimer définitivement cette prise ?');"
                   style="display: inline;">
+                <input type="hidden" name="_token" value="{{ csrf_token('supprimer' ~ p.id) }}">
                 <button type="submit">Supprimer</button>
             </form>
         {% endif %}

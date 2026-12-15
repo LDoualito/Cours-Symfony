@@ -26,10 +26,11 @@ class PriseController extends AbstractController
         $confirmation = null;
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // L'auteur n'est pas dans le formulaire : c'est l'utilisateur connecté
+            $prise->setAuteur($this->getUser());
+
             $em->persist($prise);
             $em->flush();
-
-            dump($prise);
 
             $confirmation = sprintf(
                 'Prise enregistrée en base (id %d) : %s de %s kg à %s.',
@@ -65,6 +66,11 @@ class PriseController extends AbstractController
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
+        // Seul l'auteur de la prise (ou un admin) a le droit de la modifier
+        if ($prise->getAuteur() !== $this->getUser() && !$this->isGranted('ROLE_ADMIN')) {
+            throw $this->createAccessDeniedException('Tu ne peux modifier que tes propres prises.');
+        }
+
         $form = $this->createForm(PriseType::class, $prise);
 
         $form->handleRequest($request);
@@ -82,9 +88,19 @@ class PriseController extends AbstractController
     }
 
     #[Route('/prises/{id}/supprimer', name: 'app_prise_supprimer', methods: ['POST'])]
-    public function supprimer(Prise $prise, EntityManagerInterface $em): Response
+    public function supprimer(Prise $prise, Request $request, EntityManagerInterface $em): Response
     {
-        $this->denyAccessUnlessGranted('ROLE_ADMIN');
+        $this->denyAccessUnlessGranted('ROLE_USER');
+
+        // Même règle que pour la modification : l'auteur ou un admin
+        if ($prise->getAuteur() !== $this->getUser() && !$this->isGranted('ROLE_ADMIN')) {
+            throw $this->createAccessDeniedException('Tu ne peux supprimer que tes propres prises.');
+        }
+
+        // On vérifie le jeton CSRF envoyé par le formulaire de suppression
+        if (!$this->isCsrfTokenValid('supprimer' . $prise->getId(), $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
 
         $em->remove($prise);
         $em->flush();

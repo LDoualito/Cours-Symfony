@@ -4,11 +4,22 @@ namespace App\DataFixtures;
 
 use App\Entity\Prise;
 use App\Entity\Spot;
+use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 
-class SpotFixtures extends Fixture
+class SpotFixtures extends Fixture implements DependentFixtureInterface
 {
+    // Les fixtures sont chargées par ordre alphabétique : sans ça, SpotFixtures
+    // passerait avant UserFixtures et les auteurs des prises n'existeraient pas encore
+    public function getDependencies(): array
+    {
+        return [
+            UserFixtures::class,
+        ];
+    }
+
     public function load(ObjectManager $manager): void
     {
         $listeSpots = [
@@ -33,11 +44,11 @@ class SpotFixtures extends Fixture
 
         // Quelques prises de démo, l'index correspond à la position du spot dans $spots
         $listePrises = [
-            ['espece' => 'Brochet', 'poids' => 6.8, 'spot' => 0, 'date' => '2026-10-12', 'record' => true, 'commentaire' => 'Pris au leurre souple en bordure de roseaux.'],
-            ['espece' => 'Sandre', 'poids' => 2.4, 'spot' => 0, 'date' => '2026-10-19', 'record' => false, 'commentaire' => null],
-            ['espece' => 'Carpe commune', 'poids' => 12.3, 'spot' => 1, 'date' => '2026-09-28', 'record' => true, 'commentaire' => 'Combat de 20 minutes, remise à l\'eau.'],
-            ['espece' => 'Gardon', 'poids' => 0.35, 'spot' => 1, 'date' => '2026-11-02', 'record' => false, 'commentaire' => null],
-            ['espece' => 'Perche', 'poids' => 0.6, 'spot' => 2, 'date' => '2026-11-08', 'record' => false, 'commentaire' => 'Au pied du pont, petite cuillère.'],
+            ['espece' => 'Brochet', 'poids' => 6.8, 'spot' => 0, 'auteur' => 'Jean', 'date' => '2026-10-12', 'record' => true, 'commentaire' => 'Pris au leurre souple en bordure de roseaux.'],
+            ['espece' => 'Sandre', 'poids' => 2.4, 'spot' => 0, 'auteur' => 'Marie', 'date' => '2026-10-19', 'record' => false, 'commentaire' => null],
+            ['espece' => 'Carpe commune', 'poids' => 12.3, 'spot' => 1, 'auteur' => 'Paul', 'date' => '2026-09-28', 'record' => true, 'commentaire' => 'Combat de 20 minutes, remise à l\'eau.'],
+            ['espece' => 'Gardon', 'poids' => 0.35, 'spot' => 1, 'auteur' => 'Jean', 'date' => '2026-11-02', 'record' => false, 'commentaire' => null],
+            ['espece' => 'Perche', 'poids' => 0.6, 'spot' => 2, 'auteur' => 'Marie', 'date' => '2026-11-08', 'record' => false, 'commentaire' => 'Au pied du pont, petite cuillère.'],
         ];
 
         foreach ($listePrises as $infos) {
@@ -45,6 +56,7 @@ class SpotFixtures extends Fixture
             $prise->setEspece($infos['espece']);
             $prise->setPoids($infos['poids']);
             $prise->setSpot($spots[$infos['spot']]);
+            $prise->setAuteur($this->getReference('user_' . $infos['auteur'], User::class));
             $prise->setDate(new \DateTime($infos['date']));
             $prise->setRecord($infos['record']);
             $prise->setCommentaire($infos['commentaire']);

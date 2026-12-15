@@ -78,9 +78,13 @@ class SpotController extends AbstractController
     }
 
     #[Route('/spots/{id}/supprimer', name: 'app_spot_supprimer', methods: ['POST'])]
-    public function supprimer(Spot $spot, EntityManagerInterface $em): Response
+    public function supprimer(Spot $spot, Request $request, EntityManagerInterface $em): Response
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
+        if (!$this->isCsrfTokenValid('supprimer' . $spot->getId(), $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('Jeton CSRF invalide.');
+        }
 
         // On ne supprime pas un spot qui a encore des prises :
         // la clé étrangère dans la table prise ferait planter la requête
