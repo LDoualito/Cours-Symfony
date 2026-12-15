@@ -29,4 +29,18 @@ class FileUploader
 
         return $fileName;
     }
+
+    public function delete(?string $fileName): void
+    {
+        // La photo est facultative, il n'y a pas toujours un fichier à supprimer
+        if (!$fileName) {
+            return;
+        }
+
+        $path = $this->targetDirectory . '/' . $fileName;
+
+        if (is_file($path)) {
+            unlink($path);
+        }
+    }
 }

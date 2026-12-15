@@ -115,7 +115,9 @@ class PriseController extends AbstractController
             // Si aucune nouvelle photo n'est envoyée, on garde l'ancienne
             $photoFile = $form->get('photo')->getData();
             if ($photoFile) {
+                $anciennePhoto = $prise->getPhoto();
                 $prise->setPhoto($fileUploader->upload($photoFile));
+                $fileUploader->delete($anciennePhoto);
             }
 
             $em->flush();
@@ -130,7 +132,7 @@ class PriseController extends AbstractController
     }
 
     #[Route('/prises/{id}/supprimer', name: 'app_prise_supprimer', methods: ['POST'])]
-    public function supprimer(Prise $prise, Request $request, EntityManagerInterface $em): Response
+    public function supprimer(Prise $prise, Request $request, EntityManagerInterface $em, FileUploader $fileUploader): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
@@ -146,6 +148,9 @@ class PriseController extends AbstractController
 
         $em->remove($prise);
         $em->flush();
+
+        // On supprime aussi le fichier de la photo
+        $fileUploader->delete($prise->getPhoto());
 
         return $this->redirectToRoute('app_prises');
     }

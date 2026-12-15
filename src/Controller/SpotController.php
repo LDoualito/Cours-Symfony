@@ -73,7 +73,9 @@ class SpotController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $photoFile = $form->get('photo')->getData();
             if ($photoFile) {
+                $anciennePhoto = $spot->getPhoto();
                 $spot->setPhoto($fileUploader->upload($photoFile));
+                $fileUploader->delete($anciennePhoto);
             }
 
             // Le spot vient de la base, Doctrine le suit déjà : pas besoin de persist()
@@ -89,7 +91,7 @@ class SpotController extends AbstractController
     }
 
     #[Route('/spots/{id}/supprimer', name: 'app_spot_supprimer', methods: ['POST'])]
-    public function supprimer(Spot $spot, Request $request, EntityManagerInterface $em): Response
+    public function supprimer(Spot $spot, Request $request, EntityManagerInterface $em, FileUploader $fileUploader): Response
     {
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
@@ -105,6 +107,9 @@ class SpotController extends AbstractController
 
         $em->remove($spot);
         $em->flush();
+
+        // On supprime aussi le fichier de la photo
+        $fileUploader->delete($spot->getPhoto());
 
         return $this->redirectToRoute('app_spots');
     }
