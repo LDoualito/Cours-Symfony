@@ -10,7 +10,7 @@ Les pêcheurs peuvent partager leurs prises (avec photo), référencer des spots
 - **Upload** d'une photo pour chaque prise et chaque spot (JPG, PNG ou WEBP, 2 Mo max)
 - **Inscription** (`/inscription`) avec acceptation de la politique de confidentialité
 - **Authentification** avec deux rôles :
-  - `ROLE_USER` : ajoute des prises, des spots et des commentaires, et modifie / supprime les siens
+  - `ROLE_USER` : ajoute des prises, des spots et des commentaires, modifie / supprime ses prises et ses commentaires, et peut compléter tous les spots (fiches partagées)
   - `ROLE_ADMIN` : peut en plus modifier / supprimer le contenu de tout le monde et supprimer les spots
 - Protection CSRF sur les formulaires et les suppressions
 - Site responsive (Bootstrap 5) et page de politique de confidentialité (RGPD)

@@ -1,11 +1,9 @@
 {% extends 'base.html.twig' %}
-{% import 'macros/_ui.html.twig' as ui %}
 
-{% block title %}A propos{% endblock %}
+{% block title %}À propos{% endblock %}
 
 {% block main %}
-    <h1>A propos</h1>
-    <p>Bienvenue sur la page "À propos".</p>
-
-    {{ ui.alerte('Site réalisé dans le cadre du TP3 Symfony.') }}
+    <h1>À propos</h1>
+    <p>Au Fil de l'Eau est un site de partage entre pêcheurs : chacun peut publier ses prises, référencer des spots de pêche et commenter les prises des autres.</p>
+    <p>C'est un projet étudiant réalisé dans le cadre du module Framework Symfony (M1).</p>
 {% endblock %}
