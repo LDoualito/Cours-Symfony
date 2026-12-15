@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Spot;
 use App\Form\SpotType;
 use App\Repository\SpotRepository;
+use App\Service\FileUploader;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -26,7 +27,7 @@ class SpotController extends AbstractController
     // Attention : cette route doit être déclarée AVANT /spots/{id},
     // sinon Symfony croit que "nouveau" est un id
     #[Route('/spots/nouveau', name: 'app_spot_nouveau')]
-    public function nouveau(Request $request, EntityManagerInterface $em): Response
+    public function nouveau(Request $request, EntityManagerInterface $em, FileUploader $fileUploader): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
@@ -36,6 +37,11 @@ class SpotController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $photoFile = $form->get('photo')->getData();
+            if ($photoFile) {
+                $spot->setPhoto($fileUploader->upload($photoFile));
+            }
+
             $em->persist($spot);
             $em->flush();
 
@@ -56,7 +62,7 @@ class SpotController extends AbstractController
     }
 
     #[Route('/spots/{id}/modifier', name: 'app_spot_modifier')]
-    public function modifier(Spot $spot, Request $request, EntityManagerInterface $em): Response
+    public function modifier(Spot $spot, Request $request, EntityManagerInterface $em, FileUploader $fileUploader): Response
     {
         $this->denyAccessUnlessGranted('ROLE_USER');
 
@@ -65,6 +71,11 @@ class SpotController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            $photoFile = $form->get('photo')->getData();
+            if ($photoFile) {
+                $spot->setPhoto($fileUploader->upload($photoFile));
+            }
+
             // Le spot vient de la base, Doctrine le suit déjà : pas besoin de persist()
             $em->flush();
 

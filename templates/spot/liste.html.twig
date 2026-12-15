@@ -16,6 +16,9 @@
         {% for spot in spots %}
             <div class="col">
                 <div class="card h-100 shadow-sm">
+                    {% if spot.photo %}
+                        <img src="{{ asset('uploads/photos/' ~ spot.photo) }}" class="card-img-top" alt="Photo du spot : {{ spot.nom }}">
+                    {% endif %}
                     <div class="card-body">
                         <h2 class="card-title h5">{{ spot.nom }}</h2>
                         <p><span class="badge bg-info text-dark">{{ spot.typeEau }}</span></p>

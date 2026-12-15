@@ -6,6 +6,10 @@
 {% block main %}
     <h1>{{ spot.nom }} <small>({{ spot.typeEau }})</small></h1>
 
+    {% if spot.photo %}
+        <img src="{{ asset('uploads/photos/' ~ spot.photo) }}" alt="Photo du spot : {{ spot.nom }}" class="img-fluid rounded mb-3" style="max-width: 600px;">
+    {% endif %}
+
     {% if spot.description %}
         <p>{{ spot.description|nl2br }}</p>
     {% else %}

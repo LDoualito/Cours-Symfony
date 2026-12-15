@@ -5,10 +5,12 @@ namespace App\Form;
 use App\Entity\Spot;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\File;
 
 class SpotType extends AbstractType
 {
@@ -39,6 +41,18 @@ class SpotType extends AbstractType
                 'attr' => [
                     'rows' => 4,
                     'placeholder' => 'Accès, profondeur, poissons présents...',
+                ],
+            ])
+            ->add('photo', FileType::class, [
+                'label' => 'Photo du spot (JPG, PNG ou WEBP, 2 Mo max)',
+                'mapped' => false,
+                'required' => false,
+                'constraints' => [
+                    new File(
+                        maxSize: '2M',
+                        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+                        mimeTypesMessage: 'Merci d\'envoyer une image JPG, PNG ou WEBP.',
+                    ),
                 ],
             ]);
     }

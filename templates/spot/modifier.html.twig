@@ -5,6 +5,13 @@
 {% block main %}
     <h1>Modifier : {{ spot.nom }}</h1>
 
+    {% if spot.photo %}
+        <p>
+            Photo actuelle :<br>
+            <img src="{{ asset('uploads/photos/' ~ spot.photo) }}" alt="Photo actuelle : {{ spot.nom }}" width="200">
+        </p>
+    {% endif %}
+
     {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
 
         {{ form_errors(form) }}
@@ -12,6 +19,7 @@
         {{ form_row(form.nom) }}
         {{ form_row(form.typeEau) }}
         {{ form_row(form.description) }}
+        {{ form_row(form.photo) }}
 
         <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
         <a href="{{ path('app_spot_detail', {id: spot.id}) }}" class="btn btn-secondary">Annuler</a>
