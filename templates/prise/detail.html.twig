@@ -9,7 +9,7 @@
     </h1>
 
     {% if prise.photo %}
-        <img src="{{ asset('uploads/photos/' ~ prise.photo) }}" alt="Photo : {{ prise.espece }} de {{ prise.poids }} kg" class="img-fluid mb-3" style="max-width: 500px;">
+        <img src="{{ asset('uploads/photos/' ~ prise.photo) }}" alt="Photo : {{ prise.espece }} de {{ prise.poids }} kg" class="img-fluid mb-3" style="max-width: min(500px, 100%);">
     {% endif %}
 
     <p>
