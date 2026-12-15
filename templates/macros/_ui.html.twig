@@ -14,6 +14,7 @@
         à {{ p.spot.nom }}
         le {{ p.date|date('d/m/Y') }}
         par {{ p.auteur.pseudo }}
+        — <a href="{{ path('app_prise_detail', {id: p.id}) }}">Voir ({{ p.commentaires|length }} commentaire(s))</a>
 
         {# Les boutons ne s'affichent que pour l'auteur de la prise ou un admin #}
         {% if app.user and (app.user == p.auteur or is_granted('ROLE_ADMIN')) %}

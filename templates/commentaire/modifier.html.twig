@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un commentaire{% endblock %}
+
+{% block main %}
+    <h1>Modifier mon commentaire</h1>
+
+    <p>Sur la prise : {{ commentaire.prise.espece }}</p>
+
+    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+        {{ form_row(form.contenu) }}
+
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+        <a href="{{ path('app_prise_detail', {id: commentaire.prise.id}) }}" class="btn btn-secondary">Annuler</a>
+    {{ form_end(form) }}
+{% endblock %}

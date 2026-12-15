@@ -2,7 +2,9 @@
 
 namespace App\Controller;
 
+use App\Entity\Commentaire;
 use App\Entity\Prise;
+use App\Form\CommentaireType;
 use App\Form\PriseType;
 use App\Repository\PriseRepository;
 use App\Service\FileUploader;
@@ -63,6 +65,34 @@ class PriseController extends AbstractController
 
         return $this->render('prise/liste.html.twig', [
             'prises' => $prises,
+        ]);
+    }
+
+    #[Route('/prises/{id}', name: 'app_prise_detail')]
+    public function detail(Prise $prise, Request $request, EntityManagerInterface $em): Response
+    {
+        $commentaire = new Commentaire();
+        $form = $this->createForm(CommentaireType::class, $commentaire);
+
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Il faut être connecté pour commenter
+            $this->denyAccessUnlessGranted('ROLE_USER');
+
+            $commentaire->setPrise($prise);
+            $commentaire->setAuteur($this->getUser());
+            $commentaire->setCreatedAt(new \DateTimeImmutable());
+
+            $em->persist($commentaire);
+            $em->flush();
+
+            return $this->redirectToRoute('app_prise_detail', ['id' => $prise->getId()]);
+        }
+
+        return $this->render('prise/detail.html.twig', [
+            'prise' => $prise,
+            'form' => $form,
         ]);
     }
 

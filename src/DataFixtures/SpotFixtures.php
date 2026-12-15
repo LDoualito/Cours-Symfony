@@ -2,6 +2,7 @@
 
 namespace App\DataFixtures;
 
+use App\Entity\Commentaire;
 use App\Entity\Prise;
 use App\Entity\Spot;
 use App\Entity\User;
@@ -51,6 +52,8 @@ class SpotFixtures extends Fixture implements DependentFixtureInterface
             ['espece' => 'Perche', 'poids' => 0.6, 'spot' => 2, 'auteur' => 'Marie', 'date' => '2026-11-08', 'record' => false, 'commentaire' => 'Au pied du pont, petite cuillère.'],
         ];
 
+        $prises = [];
+
         foreach ($listePrises as $infos) {
             $prise = new Prise();
             $prise->setEspece($infos['espece']);
@@ -62,6 +65,24 @@ class SpotFixtures extends Fixture implements DependentFixtureInterface
             $prise->setCommentaire($infos['commentaire']);
 
             $manager->persist($prise);
+            $prises[] = $prise;
+        }
+
+        // Quelques commentaires de démo : [index de la prise, auteur, texte]
+        $listeCommentaires = [
+            [0, 'Marie', 'Superbe brochet ! Tu pêchais à quelle profondeur ?'],
+            [0, 'Jean', 'Environ 2 mètres, le long des roseaux.'],
+            [2, 'Jean', 'Belle carpe, bravo pour la remise à l\'eau.'],
+        ];
+
+        foreach ($listeCommentaires as $infos) {
+            $commentaire = new Commentaire();
+            $commentaire->setPrise($prises[$infos[0]]);
+            $commentaire->setAuteur($this->getReference('user_' . $infos[1], User::class));
+            $commentaire->setContenu($infos[2]);
+            $commentaire->setCreatedAt(new \DateTimeImmutable());
+
+            $manager->persist($commentaire);
         }
 
         $manager->flush();
