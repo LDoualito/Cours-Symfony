@@ -7,12 +7,16 @@
     --fond: #f1f5f3;
 }
 
+/* Le contenu prend toute la place libre, donc le pied de page reste en bas */
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     background-color: var(--fond);
 }
 
 main {
-    min-height: 70vh;
+    flex: 1;
 }
 
 h1, h2, h3 {
